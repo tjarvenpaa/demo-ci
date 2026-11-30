@@ -45,8 +45,5 @@ jobs:
         with:
           name: demo-app-${{ github.sha }}
           path: dist/demo-app.zip
-          with:
-            name: demo-app-${{ github.sha }}
-            path: dist/demo-app.zip
-            if-no-files-found: error
-            retention-days: 7
+          if-no-files-found: error
+          retention-days: 7
