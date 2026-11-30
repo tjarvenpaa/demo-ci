@@ -1,19 +1,52 @@
-def add(a: float, b: float) -> float:
-    """Palauta kahden luvun summa."""
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+
+def add(a: int, b: int) -> int:
     return a + b
 
-def classify_temperature(celsius: float) -> str:
-    """Luokittelee lämpötilan celsiusasteina."""
-    if celsius < 0:
-        return "Kylmä"
-    elif 0 <= celsius < 20:
-        return "Viileä"
-    elif 20 <= celsius < 30:
-        return "Lämmin"
-    else:
-        return "Kuuma"
 
-if __name__ == "__main__":
-    print(classify_temperature(21))
-    
+def classify_temperature(temperature: float) -> str:
+    if temperature < 0:
+        return "freezing"
+    if temperature < 20:
+        return "cool"
+    return "warm"
+
+
+@app.get("/")
+def index():
+    return jsonify(
+        {
+            "message": "Demo CI/CD toimii",
+            "service": "demo-ci",
+        }
+    )
+
+
+@app.get("/health")
+def health():
+    return jsonify({"status": "ok"})
+
+
+@app.get("/add/<int:a>/<int:b>")
+def add_route(a: int, b: int):
+    return jsonify(
+        {
+            "a": a,
+            "b": b,
+            "result": add(a, b),
+        }
+    )
+
+
+@app.get("/temperature/<float:temperature>")
+def temperature_route(temperature: float):
+    return jsonify(
+        {
+            "temperature": temperature,
+            "classification": classify_temperature(temperature),
+        }
+    )
     
