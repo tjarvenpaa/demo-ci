@@ -9,10 +9,10 @@ def add(a: int, b: int) -> int:
 
 def classify_temperature(temperature: float) -> str:
     if temperature < 0:
-        return "freezing"
+        return "Kylmä"
     if temperature < 20:
-        return "cool"
-    return "warm"
+        return "Viileä"
+    return "Lämmin"
 
 
 @app.get("/")
